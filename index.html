@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四川天护星农生态农业科技有限公司</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-light: #F8F6F5;
+            --text-light: #010101;
+            --card-bg-light: white;
+            --text-gray-600-light: #4b5563; 
+            --text-gray-500-light: #6b7280; 
+            --text-gray-100-light: #f3f4f6; 
+
+
+            --bg-dark: #111827; 
+            --text-dark: #f3f4f6; 
+            --card-bg-dark: #1f2937; 
+            --text-gray-600-dark: #9ca3af; 
+            --text-gray-500-dark: #6b7280; 
+            --text-gray-100-dark: #1f2937; 
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-light);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            --bg-light: var(--bg-dark);
+            --text-light: var(--text-dark);
+            --card-bg-light: var(--card-bg-dark);
+            --text-gray-600-light: var(--text-gray-600-dark);
+            --text-gray-500-light: var(--text-gray-500-dark);
+            --text-gray-100-light: var(--text-gray-100-dark);
+        }
+
+        .text-color { color: var(--text-light); }
+        .card-bg-color { background-color: var(--card-bg-light); }
+        .text-gray-600-dm { color: var(--text-gray-600-light); }
+        .text-gray-500-dm { color: var(--text-gray-500-light); }
+        .text-gray-100-dm { color: var(--text-gray-100-light); }
+
+
+        .gradient-text {
+            background-image: linear-gradient(to right, #F69AAC, #DF95E3, #7DBDE9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .gradient-bg {
+            background-image: linear-gradient(to right, rgba(246,154,172,0.9), rgba(223,149,227,0.8), rgba(125,189,233,0.9));
+        }
+        .card {
+            border-radius: 1.5rem; 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem; /* p-6 */
+            display: flex; 
+            flex-direction: column; 
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInCard 0.6s ease-out forwards;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, background-color 0.3s ease;
+        }
+        
+        .card-icon-description {
+            justify-content: space-between; 
+        }
+        .card-icon { 
+            width: 6rem; 
+            height: 6rem; 
+            margin-bottom: 0.75rem; 
+        }
+
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.05); 
+            box-shadow: 0 25px 30px -10px rgba(0, 0, 0, 0.15), 0 15px 15px -10px rgba(0, 0, 0, 0.1); 
+            z-index: 10; 
+        }
+
+
+        .grid > .card:nth-child(1) { animation-delay: 0.05s; }
+        .grid > .card:nth-child(2) { animation-delay: 0.1s; }
+        .grid > .card:nth-child(3) { animation-delay: 0.15s; }
+        .grid > .card:nth-child(4) { animation-delay: 0.2s; }
+        .grid > .card:nth-child(5) { animation-delay: 0.25s; }
+        .grid > .card:nth-child(6) { animation-delay: 0.3s; }
+        .grid > .card:nth-child(7) { animation-delay: 0.35s; }
+        .grid > .card:nth-child(8) { animation-delay: 0.4s; }
+        .grid > .card:nth-child(9) { animation-delay: 0.45s; }
+        .grid > .card:nth-child(10) { animation-delay: 0.5s; }
+        .grid > .card:nth-child(11) { animation-delay: 0.55s; }
+        .grid > .card:nth-child(12) { animation-delay: 0.6s; }
+        .grid > .card:nth-child(13) { animation-delay: 0.65s; }
+        .grid > .card:nth-child(14) { animation-delay: 0.7s; }
+        .grid > .card:nth-child(15) { animation-delay: 0.75s; }
+        .grid > .card:nth-child(16) { animation-delay: 0.8s; }
+
+
+        @keyframes fadeInCard {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .text-display-xl { font-size: 3rem; line-height: 1.1; } 
+        .text-display-lg { font-size: 2.25rem; line-height: 1.2; } 
+        .text-display-md { font-size: 1.875rem; line-height: 1.25; } 
+        .text-super-lg { font-size: 4.5rem; line-height: 1; } 
+
+        @media (min-width: 768px) {
+            .text-display-xl { font-size: 4.5rem; } 
+            .text-display-lg { font-size: 3rem; } 
+            .text-display-md { font-size: 2.25rem; } 
+            .text-super-lg { font-size: 6rem; } 
+        }
+         @media (min-width: 1024px) {
+            .text-super-lg { font-size: 7.5rem; } 
+             .vision-statement { font-size: 1.75rem; line-height: 1.4;} 
+        }
+        @media (min-width: 1280px) { 
+            .vision-statement { font-size: 2rem; line-height: 1.5;}
+        }
+
+
+        #darkModeToggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            z-index: 1000;
+            border: 1px solid var(--text-gray-500-light);
+            color: var(--text-light);
+            background-color: var(--card-bg-light);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        body.dark-mode #darkModeToggle {
+             border: 1px solid var(--text-gray-500-dark);
+        }
+
+    </style>
+</head>
+<body class="font-sans">
+    <button id="darkModeToggle">
+        <svg class="w-5 h-5 inline-block mr-1" id="sunIcon" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-2.05-.707a1 1 0 00-1.414 1.414l.707.707a1 1 0 001.414-1.414l-.707-.707zM10 18a1 1 0 01-1-1v-1a1 1 0 112 0v1a1 1 0 01-1 1zM3 11a1 1 0 100-2H2a1 1 0 100 2h1zm2.05.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414l.707.707zm-.707-7.071a1 1 0 001.414 1.414l.707-.707A1 1 0 004.95 3.536l-.707.707z" clip-rule="evenodd"></path></svg>
+        <svg class="w-5 h-5 inline-block mr-1 hidden" id="moonIcon" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+        <span id="toggleText">浅色模式</span>
+    </button>
+
+    <div class="container mx-auto p-4 md:p-8 max-w-screen-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Header Card -->
+            <div class="card md:col-span-2 lg:col-span-4 text-center py-12 card-bg-color">
+                <h1 class="text-display-lg md:text-display-xl font-bold mb-2 text-color">四川天护星农生态农业</h1>
+                <p class="text-lg md:text-xl text-gray-600-dm">SICHUAN TIANHUXING ECO-AGRICULTURE TECHNOLOGY CO., LTD.</p>
+                <p class="mt-4 text-base md:text-lg max-w-3xl mx-auto text-gray-600-dm">
+                    一家集活禽生态养殖、动保服务、屠宰分割、生鲜冷链配送、熟食研发加工和终端餐饮服务于一体的综合农业科技企业。
+                </p>
+            </div>
+
+            <div class="card lg:col-span-2 card-bg-color">
+                <h2 class="text-display-md font-bold mb-3 text-color">公司概况</h2>
+                <p class="text-sm text-gray-500-dm uppercase mb-4">Company Overview</p>
+                <ul class="space-y-2 text-base text-gray-600-dm">
+                    <li><strong class="font-semibold text-color">成立时间：</strong> 2022年4月14日</li>
+                    <li><strong class="font-semibold text-color">注册资本：</strong> <span class="text-2xl font-bold gradient-text">2000</span> 万元</li>
+                    <li><strong class="font-semibold text-color">公司起源：</strong> 2016年安岳天护家禽养殖专业合作社联合社</li>
+                    <li><strong class="font-semibold text-color">定位：</strong> 全产业链产供销一体化运营</li>
+                </ul>
+            </div>
+
+            <div class="card card-bg-color card-icon-description"> 
+                <div> 
+                    <img src="https://www.helloimg.com/i/2025/05/21/682d8ab6dc006.png" alt="生态养殖" class="card-icon">
+                    <h3 class="text-xl font-bold mb-1 text-color">生态养殖</h3>
+                    <p class="text-sm text-gray-500-dm uppercase mb-2">Ecological Farming</p>
+                </div>
+                <p class="text-sm text-gray-600-dm">精选优良土鸡品种，川中丘陵纯生态放养，柠檬发酵饲料创新。</p> 
+            </div>
+
+            <div class="card card-bg-color card-icon-description">
+                <div>
+                    <img src="https://www.helloimg.com/i/2025/05/21/682d8b5dd5f3e.png" alt="动保服务" class="card-icon">
+                    <h3 class="text-xl font-bold mb-1 text-color">动保服务</h3>
+                    <p class="text-sm text-gray-500-dm uppercase mb-2">Animal Health</p>
+                </div>
+                <p class="text-sm text-gray-600-dm">专业兽医团队，系统化动物保健，疫病预防，优化养殖环境。</p>
+            </div>
+
+            <div class="card lg:col-span-2 card-bg-color">
+                <h2 class="text-display-md font-bold mb-3 text-color">三大加工基地</h2>
+                <p class="text-sm text-gray-500-dm uppercase mb-4">Processing Bases</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center flex-grow items-center"> 
+                    <div class="text-gray-600-dm">
+                        <p class="text-3xl font-bold gradient-text">5000</p>
+                        <p class="text-sm">只鸡/日 · 安岳</p>
+                        <p class="text-xs text-gray-500-dm">3500㎡, 3冷库, 1保鲜库</p>
+                    </div>
+                    <div class="text-gray-600-dm">
+                        <p class="text-3xl font-bold gradient-text">12K+8K</p>
+                        <p class="text-sm">鸡+鸭/日 · 广安</p>
+                        <p class="text-xs text-gray-500-dm">11100㎡, 2风冷, 4急冻</p>
+                    </div>
+                    <div class="text-gray-600-dm">
+                        <p class="text-3xl font-bold gradient-text">9000</p>
+                        <p class="text-sm">只鸡/日 · 重庆</p>
+                        <p class="text-xs text-gray-500-dm">11100㎡, 2风冷, 4急冻</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-bg-color card-icon-description">
+                <div>
+                    <img src="https://www.helloimg.com/i/2025/05/21/682d8c51a1862.png" alt="屠宰加工" class="card-icon">
+                    <h3 class="text-xl font-bold mb-1 text-color">屠宰加工</h3>
+                    <p class="text-sm text-gray-500-dm uppercase mb-2">Slaughter & Processing</p>
+                </div>
+                <p class="text-sm text-gray-600-dm">现代化屠宰线，严格检疫，精细分割，定制服务，品质可追溯。</p>
+            </div>
+
+            <div class="card card-bg-color card-icon-description">
+                 <div>
+                    <img src="https://www.helloimg.com/i/2025/05/21/682d8a9998b7f.png" alt="冷链运输" class="card-icon">
+                    <h3 class="text-xl font-bold mb-1 text-color">冷链运输</h3>
+                    <p class="text-sm text-gray-500-dm uppercase mb-2">Cold Chain Logistics</p>
+                </div>
+                <p class="text-sm text-gray-600-dm">大型冷库 (3000m³), -40℃超低温库, 10+冷链车, 43条线路。</p>
+            </div>
+
+            <div class="card lg:col-span-2 card-bg-color">
+                <img src="https://www.helloimg.com/i/2025/05/21/682d8a95e2c3b.png" alt="技术创新" class="card-icon">
+                <h2 class="text-display-md font-bold mb-1 text-color">技术创新 <span class="text-lg text-gray-500-dm">科研合作</span></h2>
+                <p class="text-sm text-gray-500-dm uppercase mb-4">Tech Innovation & R&D</p>
+                <ul class="space-y-1 text-sm text-gray-600-dm">
+                    <li>依托川农大等高校，共建产学研基地。</li>
+                    <li>攻关生态饲料、疾病防控、新品种培育。</li>
+                    <li>创新应用安岳柠檬于饲养与环境改善，提升肉质。</li>
+                    <li>国内首批实践家禽动物福利养殖。</li>
+                </ul>
+            </div>
+
+            <div class="card lg:col-span-2 card-bg-color">
+                 <img src="https://www.helloimg.com/i/2025/05/21/682d8aa1cf3cc.png" alt="品质追溯" title="品质追溯.png" class="card-icon">
+                <h2 class="text-display-md font-bold mb-1 text-color">生态品质 <span class="text-lg text-gray-500-dm">动物福利</span></h2>
+                <p class="text-sm text-gray-500-dm uppercase mb-4">Ecological Quality & Animal Welfare</p>
+                <ul class="space-y-1 text-sm text-gray-600-dm">
+                    <li>坚持“绿色生态、品质至上”。</li>
+                    <li>全程贯彻动物福利标准，充足活动空间。</li>
+                    <li>严苛品控：育雏、防疫、饲养、出栏、加工。</li>
+                    <li>人道屠宰，无抗养殖，山林散养。</li>
+                    <li>产品达绿色、有机食品标准，“柠香跑山鸡”成放心肉代名词。</li>
+                </ul>
+            </div>
+            
+            <div class="card card-bg-color card-icon-description">
+                <div>
+                    <img src="https://www.helloimg.com/i/2025/05/21/682d8ab6ec2d1.png" alt="熟食研发" class="card-icon">
+                    <h3 class="text-xl font-bold mb-1 text-color">熟食研发</h3>
+                    <p class="text-sm text-gray-500-dm uppercase mb-2">Cooked Food R&D</p>
+                </div>
+                <p class="text-sm text-gray-600-dm">自建研发厨房，专注生态鸡肉熟食。花椒鸡、柠檬酱腌鸡等，无添加剂。</p>
+            </div>
+
+            <div class="card card-bg-color card-icon-description">
+                <div>
+                     <img src="https://www.helloimg.com/i/2025/05/21/682d8a9f33370.png" alt="餐饮服务" title="餐饮服务.png" class="card-icon">
+                    <h3 class="text-xl font-bold mb-1 text-color">餐饮服务</h3>
+                    <p class="text-sm text-gray-500-dm uppercase mb-2">Catering Services</p>
+                </div>
+                <p class="text-sm text-gray-600-dm">打造“柠香鸡”主题餐饮，生态食材体验店，未来连锁餐厅布局成渝。</p>
+            </div>
+            
+            <div class="card lg:col-span-2 card-bg-color">
+                <img src="https://www.helloimg.com/i/2025/05/21/682d8a9d9e03f.png" alt="多渠道销售" class="card-icon">
+                <h2 class="text-display-md font-bold mb-1 text-color">销售渠道</h2>
+                <p class="text-sm text-gray-500-dm uppercase mb-4">Sales Channels</p>
+                <ul class="space-y-1 text-sm text-gray-600-dm">
+                    <li><strong class="font-semibold text-color">线下：</strong>尚作有机、百佳汇、王府井等零售终端，企事业单位食堂。</li>
+                    <li><strong class="font-semibold text-color">线上：</strong>抖音“天护星农生鲜”旗舰号直播带货，农业B2B平台。</li>
+                    <li><strong class="font-semibold text-color">供应：</strong>每月向西南数百家经销商和餐饮酒店稳定供应约 <span class="gradient-text font-bold">5万</span>只活鸡。</li>
+                    <li>电商小程序、微信商城：鸡苗预订、鲜鸡宅配、熟食配送。</li>
+                </ul>
+            </div>
+
+            <div class="card text-center lg:col-span-2 card-bg-color"> 
+                <h2 class="text-2xl font-bold mb-2 text-color">"631" 利益联结</h2>
+                <p class="text-sm text-gray-500-dm uppercase mb-4">"631" Benefit Sharing Model</p>
+                <div class="space-y-2 flex-grow flex flex-col justify-center"> 
+                    <p><span class="text-4xl font-bold gradient-text">60%</span> <span class="block text-sm text-gray-600-dm">养殖农户</span></p>
+                    <p><span class="text-3xl font-bold gradient-text">30%</span> <span class="block text-sm text-gray-600-dm">公司</span></p>
+                    <p><span class="text-2xl font-bold gradient-text">10%</span> <span class="block text-sm text-gray-600-dm">村集体等平台</span></p>
+                </div>
+                <p class="text-xs mt-3 text-gray-600-dm">户均年增收 <strong class="gradient-text">8万元+</strong></p>
+            </div>
+
+            <div class="card text-center lg:col-span-2 card-bg-color"> 
+                <h2 class="text-2xl font-bold mb-2 text-color">产业带动</h2>
+                <p class="text-sm text-gray-500-dm uppercase mb-4">Industry Impact (as of 2024)</p>
+                 <div class="grid grid-cols-2 gap-4 text-sm text-gray-600-dm flex-grow items-center">  
+                    <div><span class="block text-3xl font-bold gradient-text">170</span>万只+ <span class="text-xs">年养殖</span></div>
+                    <div><span class="block text-3xl font-bold gradient-text">3000</span>+ <span class="text-xs">带动就业</span></div>
+                    <div><span class="block text-3xl font-bold gradient-text">130</span>+户 <span class="text-xs">致富家庭</span></div>
+                    <div><span class="block text-3xl font-bold gradient-text">2.3</span>亿元 <span class="text-xs">年产值</span></div>
+                </div>
+            </div>
+            
+            <div class="card md:col-span-2 lg:col-span-4 text-center py-10 gradient-bg text-white">
+                <h2 class="text-display-lg font-bold mb-3">未来展望 2025-2040</h2>
+                <p class="text-lg text-gray-100-dm uppercase mb-8">Future Vision</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-super-lg font-extrabold">1000<span class="text-3xl align-top">万羽</span></p>
+                        <p class="text-xl">年出栏生态跑山鸡 (2040)</p>
+                    </div>
+                    <div>
+                        <p class="text-super-lg font-extrabold">100<span class="text-3xl align-top">亿元</span></p>
+                        <p class="text-xl">综合产值 (2040)</p>
+                    </div>
+                </div>
+                <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-sm md:text-base">
+                    <div><strong class="block text-2xl">5亿+</strong> 年纳税额</div>
+                    <div><strong class="block text-2xl">6.8万</strong> 带动就业 (直/间)</div>
+                    <div><strong class="block text-2xl">50万+</strong> 只/日配送 (冷链)</div>
+                    <div><strong class="block text-2xl">50家</strong> 连锁餐厅 (2040)</div>
+                </div>
+            </div>
+
+            <div class="card lg:col-span-2 card-bg-color">
+                <h2 class="text-display-md font-bold mb-3 text-color">数字化战略</h2>
+                <p class="text-sm text-gray-500-dm uppercase mb-4">Digital Strategy</p>
+                <ul class="space-y-1 text-sm text-gray-600-dm">
+                    <li>开发“柠香生活”App：线上商城、生鲜宅配、农旅预订、社群互动。</li>
+                    <li>农户IP孵化中心：短视频直播带货，培育农业网红。</li>
+                    <li>智慧养殖系统：物联网设备实时监测，大数据优化饲养与市场预测。</li>
+                    <li>目标：生产透明、流程可控、营销精准。</li>
+                </ul>
+            </div>
+            
+            <div class="card lg:col-span-2 card-bg-color">
+                <h2 class="text-display-md font-bold mb-3 text-color">人才与组织</h2>
+                <p class="text-sm text-gray-500-dm uppercase mb-4">Talent & Organization</p>
+                <ul class="space-y-1 text-sm text-gray-600-dm">
+                    <li>深化校企合作：共建研究院与实习基地，定向培养专业人才。</li>
+                    <li>本土人才培养：开设“乡村运营官”定向班。</li>
+                    <li>内部晋升与激励：培养“懂农业、爱农村、爱农民”的复合型人才团队。</li>
+                    <li>推行员工持股与合伙人机制。</li>
+                </ul>
+            </div>
+
+            <div class="card lg:col-span-2 card-bg-color">
+                <h2 class="text-display-md font-bold mb-3 text-color">社会责任</h2>
+                <p class="text-sm text-gray-500-dm uppercase mb-4">Social Responsibility</p>
+                <ul class="space-y-1 text-sm text-gray-600-dm">
+                    <li>教育公益基金：资助寒门学子。</li>
+                    <li>疫情送暖：捐赠老母鸡汤支援一线。</li>
+                    <li>精准扶贫：免费发放鸡苗、饲料，技术培训助百户脱贫。</li>
+                    <li>循环农业：鸡粪制肥，牧草南瓜种植，减少污染，提升品质。</li>
+                    <li>创始人唐明辉：身残志坚，带领乡亲致富，荣获多项创业大奖。</li>
+                </ul>
+            </div>
+
+            <div class="card lg:col-span-2 card-bg-color"> 
+                 <h2 class="text-display-md font-bold mb-3 text-color">企业愿景</h2>
+                <p class="text-sm text-gray-500-dm uppercase mb-4">Our Vision</p>
+                <p class="text-lg md:text-xl lg:text-2xl xl:text-3xl vision-statement font-semibold gradient-text"> 
+                    西南产供销领军者、高端农产品普惠千万家
+                </p>
+                <p class="mt-4 text-sm text-gray-600-dm">
+                    2030年景为西南生态禽产业标杆，2040年成为全国影响力现代农业集团。
+                </p>
+            </div>
+
+        </div>
+    </div>
+    
+    <script>
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const toggleText = document.getElementById('toggleText');
+
+        if (localStorage.getItem('theme') === 'dark') {
+            enableDarkMode();
+        } else {
+            enableLightMode(); 
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            if (body.classList.contains('dark-mode')) {
+                enableLightMode();
+                localStorage.setItem('theme', 'light');
+            } else {
+                enableDarkMode();
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        function enableDarkMode() {
+            body.classList.add('dark-mode');
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+            toggleText.textContent = '深色模式';
+        }
+
+        function enableLightMode() {
+            body.classList.remove('dark-mode');
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+            toggleText.textContent = '浅色模式';
+        }
+    </script>
+</body>
+</html>
