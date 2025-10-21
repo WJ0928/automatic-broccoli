@@ -1,0 +1,113 @@
+/*
+  基础样式 + 移动端响应式（vh/vw + 安全区）
+  不依赖任何外部库，尽量简洁。
+*/
+:root {
+  --fg: #e7e7e7;
+  --fg-dim: #bdbdbd;
+  --bg: #0f1117;
+  --accent: #3fb950;
+  --danger: #e34d4d;
+  --panel: rgba(20, 22, 29, 0.92);
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans SC, Helvetica, Arial, sans-serif; }
+
+.canvas-wrapper, canvas#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* HUD 顶部信息条 */
+.hud {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 8px 12px;
+  pointer-events: none;
+  font-weight: 600;
+}
+.hud .hud-left, .hud .hud-right { display: flex; align-items: center; gap: 14px; pointer-events: auto; }
+.hud span { color: var(--fg); text-shadow: 0 1px 0 rgba(0,0,0,.2); }
+
+/* 按钮样式 */
+.btn {
+  background: #1f6feb;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.btn.small { padding: 6px 10px; font-size: 14px; }
+.btn.primary { background: var(--accent); }
+.btn:active { transform: translateY(1px); }
+
+/* 菜单/暂停/结束面板 */
+.overlay {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.35), rgba(0,0,0,.7));
+}
+.panel {
+  background: var(--panel);
+  padding: 24px 20px;
+  border-radius: 16px;
+  width: min(92vw, 560px);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.title { margin: 0; font-size: clamp(24px, 4.5vw, 42px); letter-spacing: 2px; }
+.sub { margin: 6px 0 18px; color: var(--fg-dim); }
+.row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.final { margin-top: 14px; color: var(--fg); font-weight: 700; }
+
+/* 横屏提示 */
+.landscape-tip {
+  position: fixed;
+  left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  transform: translateX(-50%);
+  background: rgba(0,0,0,.5);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  opacity: 0; transition: opacity .25s ease;
+  pointer-events: none; user-select: none;
+}
+.landscape-tip.show { opacity: 1; }
+
+/* 触控控件 */
+.touch-controls {
+  position: fixed;
+  right: 0; bottom: 0; left: 0;
+  display: flex; justify-content: flex-end; align-items: flex-end;
+  padding: 0 12px calc(env(safe-area-inset-bottom, 0px) + 10px) 12px;
+  pointer-events: none; /* 只让内部按钮接收事件 */
+}
+.fire-btn {
+  pointer-events: auto;
+  background: linear-gradient(180deg, #ff9152, #ff5b37);
+  color: #fff; font-weight: 800; letter-spacing: 1px;
+  border: none; border-radius: 999px;
+  width: clamp(68px, 18vw, 110px); height: clamp(68px, 18vw, 110px);
+  box-shadow: 0 8px 22px rgba(255, 91, 55, .45);
+}
+.fire-btn:active { transform: translateY(2px) scale(0.98); }
+
+/* 安全区类（可组合使用）*/
+.safe-top { padding-top: calc(env(safe-area-inset-top, 0px) + 10px); }
+.safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); }
+
+/* 小屏文字适配：按 DPR 约束字体大小，防止过小 */
+@media (max-width: 420px) {
+  .hud { font-size: 13px; }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>飞机大战 - HTML5 Canvas（零依赖）</title>
+  <!--
+    使用说明 / Install 指南：
+    - 直接双击本文件或用本地服务器打开即可运行，无需依赖或构建。
+    - 本游戏为竖屏最佳体验；横屏可玩但会显示提示。
+    - 支持 PC 和手机触控：
+      PC：WASD/方向键移动，空格开火，P 暂停，M 静音，R 重开。
+      移动端：手指拖拽飞船移动；右下角“开火”按钮可长按自动射击。
+    - DPR 自适应：Canvas 按设备像素比渲染，CSS 尺寸按视口像素布局。
+    - 所有绘制均为程序生成，无第三方库/图片素材。
+  -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <canvas id="game"></canvas>
+
+    <!-- 顶部 HUD -->
+    <div class="hud safe-top">
+      <div class="hud-left">
+        <span id="score">分数：0</span>
+        <span id="wave">关卡：1-1</span>
+      </div>
+      <div class="hud-right">
+        <span id="lives">生命：3</span>
+        <span id="shield">护盾：无</span>
+        <button id="muteBtn" class="btn small" aria-label="静音切换">🔊</button>
+      </div>
+    </div>
+
+    <!-- 菜单 / 暂停 / 结束 -->
+    <div id="overlay" class="overlay">
+      <div class="panel">
+        <h1 class="title">飞机大战</h1>
+        <p class="sub">竖版卷轴 · HTML5 Canvas · 零依赖</p>
+        <div id="menuBtns" class="row">
+          <button id="startBtn" class="btn primary">开始游戏</button>
+          <button id="resumeBtn" class="btn" style="display:none">继续游戏</button>
+          <button id="restartBtn" class="btn" style="display:none">再来一局</button>
+        </div>
+        <div id="finalScore" class="final" style="display:none"></div>
+        <div class="hint">
+          PC：WASD/方向键移动，空格开火，P 暂停，M 静音，R 重开。
+        </div>
+      </div>
+    </div>
+
+    <!-- 横屏提示 -->
+    <div id="landscapeTip" class="landscape-tip" aria-live="polite">建议竖屏游玩</div>
+
+    <!-- 触控控件：开火按钮 -->
+    <div id="touchControls" class="touch-controls safe-bottom">
+      <button id="fireBtn" class="fire-btn" aria-label="开火">开火</button>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>
